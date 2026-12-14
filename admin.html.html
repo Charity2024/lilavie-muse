@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>LILAVIE MUSE | Place Your Order</title>
+    <meta
+      name="claude:search"
+      content="LILAVIE MUSE customer order form for a fashion brand. Customers enter contact details, body measurements with a size chart, delivery choice and an optional personal story, with measurements in inches. Ivory, lilac and plum editorial styling."
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: light;
+        --lilac: #8e6ba8;
+        --ivory: #f4efe6;
+        --choc: #4a3428;
+        --plum: #4b1f4e;
+        --gold: #c6a56b;
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      html {
+        scroll-padding-top: env(safe-area-inset-top, 0px);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--ivory);
+        color: var(--choc);
+        font:
+          16px/1.55 "DM Sans",
+          system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 672px;
+        margin: auto;
+        padding: 32px 16px 48px;
+      }
+      header {
+        text-align: center;
+        margin-bottom: 28px;
+      }
+      .brand {
+        font:
+          600 34px/1.05 "Cormorant Garamond",
+          Georgia,
+          serif;
+        letter-spacing: 0.14em;
+        color: var(--plum);
+      }
+      .brand span {
+        display: block;
+      }
+      header:after {
+        content: "";
+        display: block;
+        width: 56px;
+        height: 1px;
+        background: var(--gold);
+        margin: 14px auto 0;
+      }
+      h1,
+      h2 {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        color: var(--plum);
+        font-weight: 600;
+      }
+      h1 {
+        font-size: 36px;
+        margin: 14px 0 4px;
+      }
+      h2 {
+        font-size: 24px;
+        margin: 0 0 10px;
+      }
+      header p {
+        margin: 0;
+      }
+      form,
+      #done {
+        background: #fff;
+        border: 1px solid #c6a56b80;
+        border-radius: 8px;
+        padding: 28px;
+      }
+      .f {
+        margin-bottom: 22px;
+      }
+      label,
+      legend {
+        display: block;
+        font-weight: 500;
+        margin-bottom: 6px;
+        padding: 0;
+      }
+      input,
+      select,
+      textarea {
+        width: 100%;
+        font: inherit;
+        color: inherit;
+        background: #fff;
+        border: 1px solid #cdbfb2;
+        border-radius: 6px;
+        padding: 10px 12px;
+        min-height: 46px;
+      }
+      :focus-visible {
+        outline: 2px solid var(--lilac);
+        outline-offset: 2px;
+      }
+      [aria-invalid="true"] {
+        border-color: #a3212c;
+      }
+      .err {
+        color: #a3212c;
+        font-size: 14px;
+        margin-top: 4px;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 150px 1fr;
+        gap: 10px;
+      }
+      .two {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0 16px;
+      }
+      fieldset {
+        border: 0;
+        padding: 0;
+        margin: 0 0 22px;
+        min-width: 0;
+      }
+      .scroll {
+        overflow-x: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: center;
+        font-size: 15px;
+      }
+      th {
+        background: var(--plum);
+        color: var(--ivory);
+        font-weight: 500;
+      }
+      th,
+      td {
+        padding: 8px;
+        border: 1px solid #c6a56b80;
+      }
+      tr.on td {
+        background: #8e6ba833;
+      }
+      .size {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        border: 1px solid #cdbfb2;
+        border-radius: 6px;
+        padding: 10px 12px;
+        margin-bottom: 8px;
+        font-weight: 400;
+        cursor: pointer;
+      }
+      .size:has(:checked) {
+        border-color: var(--lilac);
+        background: #8e6ba81a;
+      }
+      input[type="radio"] {
+        width: 18px;
+        min-height: 18px;
+        margin: 0;
+        accent-color: var(--lilac);
+      }
+      button {
+        font: inherit;
+        cursor: pointer;
+        border-radius: 6px;
+        border: 1px solid var(--lilac);
+        background: #fff;
+        color: var(--plum);
+        padding: 9px 16px;
+        min-height: 44px;
+      }
+      .primary,
+      [aria-pressed="true"] {
+        background: var(--lilac);
+        color: #fff;
+      }
+      #submit {
+        width: 100%;
+        font-weight: 700;
+        font-size: 18px;
+        min-height: 54px;
+      }
+      button:disabled {
+        opacity: 0.65;
+        cursor: wait;
+      }
+      .link {
+        border: 0;
+        padding: 6px 0;
+        background: none;
+        text-decoration: underline;
+      }
+      .acts {
+        display: flex;
+        gap: 8px;
+        margin-top: 8px;
+      }
+      #results button {
+        display: block;
+        width: 100%;
+        text-align: left;
+        margin-top: 4px;
+        border-color: #cdbfb2;
+      }
+      #map {
+        height: 260px;
+        border: 1px solid var(--gold);
+        border-radius: 6px;
+        margin-top: 10px;
+        background: var(--ivory);
+      }
+      .leaflet-container {
+        position: relative;
+        overflow: hidden;
+        touch-action: none;
+      }
+      .leaflet-pane,
+      .leaflet-tile,
+      .leaflet-zoom-box,
+      .leaflet-pane > svg,
+      .leaflet-tile-container {
+        position: absolute;
+        left: 0;
+        top: 0;
+      }
+      .leaflet-tile {
+        max-width: none !important;
+        width: 256px;
+        height: 256px;
+      }
+      .leaflet-overlay-pane {
+        z-index: 4;
+      }
+      .leaflet-pane svg {
+        max-width: none;
+      }
+      .note {
+        font-size: 14px;
+        margin: 6px 0 0;
+      }
+      .pay {
+        border: 1px solid var(--gold);
+        background: var(--ivory);
+        border-radius: 8px;
+        padding: 16px;
+        margin-bottom: 22px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (max-width: 520px) {
+        form,
+        #done {
+          padding: 18px;
+        }
+        .two {
+          grid-template-columns: 1fr;
+        }
+        .row {
+          grid-template-columns: 118px 1fr;
+        }
+        .brand {
+          font-size: 29px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="brand"><span>LILAVIE</span><span>MUSE</span></div>
+        <h1>Place Your Order</h1>
+        
+      </header>
+      <form id="form" novalidate>
+        <div class="f">
+          <label for="name">Full Name *</label
+          ><input id="name" autocomplete="name" />
+        </div>
+        <fieldset>
+          <legend>WhatsApp Number *</legend>
+          <div class="row">
+            <div>
+              <label for="cc">Country Code</label
+              ><select id="cc" autocomplete="tel-country-code"></select>
+            </div>
+            <div>
+              <label for="phone">Phone Number</label
+              ><input
+                id="phone"
+                type="tel"
+                inputmode="tel"
+                placeholder="712 345 678"
+              />
+            </div>
+          </div>
+        </fieldset>
+
+        <h2>Body Measurements *</h2>
+        <fieldset>
+          <legend>Size Chart</legend>
+          <p class="note" style="margin: 0 0 8px">
+            All measurements are in inches.
+          </p>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>A/M</th>
+                  <th>SIZE</th>
+                  <th>BUST</th>
+                  <th>WAIST</th>
+                  <th>HIPS</th>
+                </tr>
+              </thead>
+              <tbody id="chart"></tbody>
+            </table>
+          </div>
+        </fieldset>
+        <div class="f">
+          <label for="size">Select your size</label
+          ><select id="size">
+            <option value="">Select your size</option>
+          </select>
+        </div>
+        <div class="f">
+          <label for="custom">Enter custom measurements?</label
+          ><select id="custom">
+            <option>No</option>
+            <option>Yes</option>
+          </select>
+          <p class="note">
+            Choose a size above, or select Yes and complete every measurement.
+          </p>
+        </div>
+        <div class="two">
+          <div class="f">
+            <label for="height">Height (inches) *</label
+            ><input id="height" inputmode="decimal" />
+          </div>
+        </div>
+        <div id="customFields" hidden>
+          <div class="f">
+            <label for="bust">Bust (inches) *</label
+            ><input id="bust" inputmode="decimal" placeholder="e.g. 36" />
+            <p class="note">Measure around the fullest part of your bust.</p>
+          </div>
+          <div class="f">
+            <label for="under">Underbust (inches) *</label
+            ><input id="under" inputmode="decimal" />
+            <p class="note">Measure just below your bust.</p>
+          </div>
+          <div class="f">
+            <label for="waist">Waist (inches) *</label
+            ><input id="waist" inputmode="decimal" />
+            <p class="note">Measure around your natural waistline.</p>
+          </div>
+          <div class="f">
+            <label for="hips">Hips (inches) *</label
+            ><input id="hips" inputmode="decimal" />
+            <p class="note">Measure around the fullest part of your hips.</p>
+          </div>
+          <div class="f">
+            <label for="shoulder">Shoulder-to-shoulder (inches) *</label
+            ><input id="shoulder" inputmode="decimal" />
+          </div>
+          <div class="f">
+            <label for="floor">Shoulder-to-floor, barefoot (inches) *</label
+            ><input id="floor" inputmode="decimal" />
+          </div>
+          <div class="f">
+            <label for="heels"
+              >Shoulder-to-floor, in event footwear (inches) *</label
+            ><input id="heels" inputmode="decimal" />
+          </div>
+        </div>
+
+        <div class="f">
+          <label for="method">Preferred Choice of Delivery *</label
+          ><select id="method">
+            <option value="">Select delivery option</option>
+          </select>
+        </div>
+
+    
+        <div class="f">
+          <p class="note" style="letter-spacing: 0.1em; margin: 0">
+            OPTIONAL : YOUR STORY
+          </p>
+          <h2 style="margin: 4px 0 8px">A Story of Becoming</h2>
+          <p id="storyText" style="margin: 0 0 10px">
+            Every woman carries a story, and every season holds something
+            meaningful. If you’d like, share a little about the woman you are
+            becoming, a season you’re walking through, or what this piece means
+            to you.
+          </p>
+          <textarea
+            id="notes"
+            placeholder="A few words are enough.♡"
+            rows="5"
+            aria-label="Your story (optional)"
+            aria-describedby="storyText"
+          ></textarea>
+        </div>
+        <button id="submit" class="primary">Submit Order</button>
+        <div class="err" id="formErr" role="alert"></div>
+      </form>
+      <div id="done" hidden tabindex="-1">
+        <h2>Thank you, your details are complete</h2>
+        <p id="doneText"></p>
+        <button type="button" id="again">Start another order</button>
+      </div>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+      const CONFIG = {
+        supabaseUrl: "https://jyntpzzracrewffeocua.supabase.co",
+        supabaseAnonKey: "sb_publishable_U0GxCXrEvXZ-f3Aq8YjtNQ_dwg5sXds",
+        whatsappNumber: "254185650545", // digits only, include country code
+        methods: ["Pick Up Mtaani", "Courier", "Uber"],
+        codes: [
+          ["+254", "Kenya"],
+          ["+256", "Uganda"],
+          ["+255", "Tanzania"],
+          ["+250", "Rwanda"],
+          ["+44", "UK"],
+          ["+1", "US/Canada"],
+          ["+971", "UAE"],
+        ],
+        sizes: [
+          ["SS", 6, 32, 25, 36],
+          ["S", 8, 34, 27, 39],
+          ["SM", 10, 36, 30, 41],
+          ["M", 12, 38, 32, 43],
+          ["SL", 14, 40, 34, 45],
+          ["L", 16, 44, 36, 48],
+        ], // inches
+      };
+      const $ = (id) => document.getElementById(id);
+      let busy = false;
+      CONFIG.codes.forEach(([c, n]) => $("cc").add(new Option(c + " " + n, c)));
+      CONFIG.methods.forEach((m) => $("method").add(new Option(m)));
+      function chart() {
+        $("chart").innerHTML = CONFIG.sizes
+          .map(
+            ([a, ...v]) =>
+              `<tr class="${a === $("size").value ? "on" : ""}"><td>${a}</td>${v.map((n) => `<td>${n}</td>`).join("")}</tr>`,
+          )
+          .join("");
+      }
+      CONFIG.sizes.forEach(([a, , b, w, h]) =>
+        $("size").add(new Option(`${a}: ${b}, ${w}, ${h} inches`, a)),
+      );
+      $("size").onchange = () => {
+        mark($("size"), "");
+        chart();
+      };
+      const isCustom = () => $("custom").value === "Yes";
+      $("custom").onchange = () => {
+        $("customFields").hidden = !isCustom();
+        mark($("size"), "");
+      };
+      chart();
+
+      const num = (min, max, label) => (v) =>
+        +v >= min && +v <= max
+          ? ""
+          : `Enter ${label} between ${min} and ${max} inches.`;
+      const custom = (a, b, label) => (v) =>
+        isCustom() ? num(a, b, label)(v) : "";
+      const rules = {
+        name: (v) => (v.length > 1 ? "" : "Enter your full name."),
+        phone: (v) => {
+          const d = v.replace(/[\s-]/g, "");
+          return ($("cc").value === "+254"
+            ? /^0?[17]\d{8}$/
+            : /^\d{6,12}$/
+          ).test(d)
+            ? ""
+            : "Enter a valid phone number.";
+        },
+        size: (v) =>
+          v || isCustom()
+            ? ""
+            : "Select a size, or choose Yes for custom measurements.",
+        height: num(39, 91, "a height"),
+        bust: custom(20, 79, "a bust size"),
+        under: custom(20, 70, "an underbust size"),
+        waist: custom(16, 79, "a waist size"),
+        hips: custom(20, 87, "a hip size"),
+        shoulder: custom(10, 24, "a shoulder width"),
+        floor: custom(35, 80, "a length"),
+        heels: custom(35, 85, "a length"),
+        method: (v) => (v ? "" : "Choose a delivery option."),
+        };
+      function mark(el, msg) {
+        el.parentNode.querySelector(":scope>.err")?.remove();
+        el.setAttribute("aria-invalid", !!msg);
+        if (msg) {
+          const d = document.createElement("div");
+          d.className = "err";
+          d.textContent = msg;
+          el.parentNode.append(d);
+        }
+      }
+      $("form").oninput = (e) => {
+        if (e.target.getAttribute("aria-invalid") === "true")
+          mark(e.target, rules[e.target.id]?.(e.target.value.trim()));
+      };
+      $("form").onsubmit = async (e) => {
+        e.preventDefault();
+        if (busy) return;
+        $("formErr").textContent = "";
+        let first;
+        for (const [id, rule] of Object.entries(rules)) {
+          const el = $(id),
+            m = rule(el.value.trim());
+          mark(el, m);
+          if (m) first ??= el;
+        }
+        if (first) {
+          $("formErr").textContent = "Please check the highlighted fields.";
+          first.focus();
+          return;
+        }
+        busy = true;
+        $("submit").disabled = true;
+        $("submit").textContent = "Submitting…";
+        const order = Object.fromEntries(
+          [
+            "name",
+            "cc",
+            "phone",
+            "height",
+            "method",
+            "notes",
+            ...(isCustom()
+              ? ["bust", "under", "waist", "hips", "shoulder", "floor", "heels"]
+              : []),
+          ].map((i) => [i, $(i).value.trim()]),
+        );
+        Object.assign(order, {
+          size: $("size").value,
+          unit: "inches",
+          customMeasurements: isCustom(),
+          submittedAt: new Date().toISOString(),
+          orderReference: "LM-" + Date.now().toString().slice(-8),
+        });
+
+        try {
+          if (
+            !CONFIG.supabaseUrl ||
+            CONFIG.supabaseUrl.includes("YOUR_SUPABASE_") ||
+            !CONFIG.supabaseAnonKey ||
+            CONFIG.supabaseAnonKey.includes("YOUR_SUPABASE_") ||
+            !/^\d{8,15}$/.test(CONFIG.whatsappNumber)
+          ) {
+            throw new Error("The form has not been connected yet.");
+          }
+
+          const { createClient } = supabase;
+          const db = createClient(CONFIG.supabaseUrl, CONFIG.supabaseAnonKey);
+          const whatsapp = (order.cc + order.phone).replace(/[^\d]/g, "");
+
+          const { error } = await db.from("orders").insert({
+            order_reference: order.orderReference,
+            customer_name: order.name,
+            whatsapp_number: whatsapp,
+            order_data: order,
+          });
+
+          if (error) throw error;
+
+          const message =
+            `Hello Lilavie Muse! I've just submitted my order form. ` +
+            `My order reference is ${order.orderReference}. ` +
+            `My name is ${order.name}. I would like to continue with my order.`;
+
+          const whatsappUrl =
+            `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+
+          $("doneText").textContent =
+            "Your order details have been saved. Opening WhatsApp so you can continue your order.";
+          $("form").hidden = true;
+          $("done").hidden = false;
+          $("done").focus();
+          window.location.href = whatsappUrl;
+        } catch (error) {
+          console.error("Order submission failed:", error);
+          $("formErr").textContent =
+            error.message === "The form has not been connected yet."
+              ? error.message
+              : "Your order could not be submitted. Please check your connection and try again.";
+          busy = false;
+          $("submit").disabled = false;
+          $("submit").textContent = "Submit Order";
+        }
+      };
+      $("again").onclick = () => {
+        $("form").reset();
+        chart();
+        $("custom").onchange();
+        $("done").hidden = true;
+        $("form").hidden = false;
+      };
+    </script>
+  </body>
+</html>

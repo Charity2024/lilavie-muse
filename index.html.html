@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>LILAVIE MUSE | Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root{color-scheme:light;--lilac:#8e6ba8;--ivory:#f4efe6;--choc:#4a3428;--plum:#4b1f4e;--gold:#c6a56b;--muted:#786d65;box-sizing:border-box}
+    *{box-sizing:border-box}body{margin:0;background:var(--ivory);color:var(--choc);font:15px/1.5 "DM Sans",system-ui,sans-serif}
+    button,input{font:inherit}button{cursor:pointer;border-radius:6px;padding:10px 15px;min-height:42px;border:1px solid var(--lilac);background:#fff;color:var(--plum)}
+    button.primary{background:var(--lilac);color:#fff;font-weight:700}button:disabled{opacity:.6;cursor:wait}
+    main{max-width:1180px;margin:auto;padding:34px 20px 60px}.brand{font:600 27px/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.14em;color:var(--plum)}
+    .top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px}.sub{color:var(--muted);margin:6px 0 0}
+    .panel{background:#fff;border:1px solid #c6a56b80;border-radius:9px;padding:22px}
+    h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;color:var(--plum);font-weight:600}h1{font-size:34px;margin:0}h2{font-size:25px;margin:0 0 14px}
+    .toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:18px 0}
+    .search{width:min(360px,100%);min-height:44px;padding:10px 12px;border:1px solid #cdbfb2;border-radius:6px;background:#fff;color:var(--choc)}
+    .count{font-size:14px;color:var(--muted)}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}
+    th{background:var(--plum);color:var(--ivory);font-weight:500}th,td{padding:12px 13px;border-bottom:1px solid #eadfd4}
+    tbody tr:hover{background:#8e6ba810}.view{padding:6px 10px;min-height:34px}.empty{padding:28px;text-align:center;color:var(--muted)}
+    .hidden{display:none!important}.login-wrap{max-width:420px;margin:8vh auto}.login-wrap .brand{text-align:center;margin-bottom:22px}
+    label{display:block;font-weight:600;margin:13px 0 6px}input{width:100%;min-height:44px;padding:10px 12px;border:1px solid #cdbfb2;border-radius:6px}
+    .error{color:#a3212c;margin-top:10px}.detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .detail{background:#f8f5f0;padding:12px;border-radius:6px;min-width:0}.detail small{display:block;color:var(--muted);margin-bottom:4px}.detail strong{overflow-wrap:anywhere}
+    .actions{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.back{margin-bottom:16px}.story{white-space:pre-wrap;overflow-wrap:anywhere}
+    @media(max-width:600px){main{padding:22px 12px}.panel{padding:16px}.top{align-items:flex-start}.detail-grid{grid-template-columns:1fr}.brand{font-size:23px}h1{font-size:29px}}
+  </style>
+</head>
+<body>
+  <main>
+    <section id="loginView" class="login-wrap">
+      <div class="brand">LILAVIE MUSE</div>
+      <div class="panel">
+        <h1>Admin Login</h1>
+        <p class="sub">Sign in to view customer orders.</p>
+        <form id="loginForm">
+          <label for="email">Email address</label>
+          <input id="email" type="email" autocomplete="username" required />
+          <label for="password">Password</label>
+          <input id="password" type="password" autocomplete="current-password" required />
+          <button class="primary" id="loginButton" style="width:100%;margin-top:18px">Sign in</button>
+          <p class="error" id="loginError" role="alert"></p>
+        </form>
+      </div>
+    </section>
+
+    <section id="appView" class="hidden">
+      <div class="top">
+        <div>
+          <div class="brand">LILAVIE MUSE</div>
+          <p class="sub">Order administration</p>
+        </div>
+        <button id="logoutButton">Sign out</button>
+      </div>
+
+      <section id="listView" class="panel">
+        <h1>Customer Orders</h1>
+        <div class="toolbar">
+          <div class="count" id="orderCount">Loading orders…</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <input class="search" id="search" type="search" placeholder="Search name, phone or reference…" aria-label="Search orders" />
+            <button class="primary" id="csvButton">Download CSV</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Customer</th><th>WhatsApp</th><th>Size</th><th>Delivery</th><th>Date received</th><th></th></tr></thead>
+            <tbody id="ordersBody"><tr><td colspan="6" class="empty">Loading…</td></tr></tbody>
+          </table>
+        </div>
+        <p class="error" id="listError" role="alert"></p>
+      </section>
+
+      <section id="detailView" class="panel hidden">
+        <button class="back" id="backButton">← Back to orders</button>
+        <h1 id="detailTitle">Order details</h1>
+        <p class="sub" id="detailReference"></p>
+        <div class="actions"><a id="whatsappLink" target="_blank" rel="noopener"><button class="primary" type="button">Contact on WhatsApp</button></a></div>
+        <div class="detail-grid" id="detailGrid"></div>
+      </section>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    // Add the same Supabase project URL and anon key used in the customer form.
+    const CONFIG = {
+      supabaseUrl: "https://jyntpzzracrewffeocua.supabase.co",
+      supabaseAnonKey: "sb_publishable_U0GxCXrEvXZ-f3Aq8YjtNQ_dwg5sXds"
+    };
+    const $ = id => document.getElementById(id);
+    const configured = !CONFIG.supabaseUrl.includes("YOUR_SUPABASE_") &&
+      !CONFIG.supabaseAnonKey.includes("YOUR_SUPABASE_");
+    const db = configured ? supabase.createClient(CONFIG.supabaseUrl, CONFIG.supabaseAnonKey) : null;
+    let allOrders = [];
+
+    function showLogin() {
+      $("loginView").classList.remove("hidden");
+      $("appView").classList.add("hidden");
+    }
+    function showApp() {
+      $("loginView").classList.add("hidden");
+      $("appView").classList.remove("hidden");
+    }
+    function safe(value) {
+      return String(value ?? "").replace(/[&<>"']/g, c => ({
+        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+      }[c]));
+    }
+    function formatDate(value) {
+      if (!value) return "—";
+      const date = new Date(value);
+      return Number.isNaN(date.getTime()) ? "—" : date.toLocaleString();
+    }
+    function renderOrders() {
+      const query = $("search").value.trim().toLowerCase();
+      const filtered = allOrders.filter(row => {
+        const d = row.order_data || {};
+        return [row.customer_name, row.whatsapp_number, row.order_reference]
+          .some(v => String(v || "").toLowerCase().includes(query)) ||
+          String(d.size || "").toLowerCase().includes(query);
+      });
+      $("orderCount").textContent = `${allOrders.length} order${allOrders.length === 1 ? "" : "s"} received`;
+      $("ordersBody").innerHTML = filtered.length ? filtered.map(row => {
+        const d = row.order_data || {};
+        return `<tr>
+          <td>${safe(row.customer_name)}</td>
+          <td>${safe(row.whatsapp_number)}</td>
+          <td>${safe(d.size || (d.customMeasurements ? "Custom" : "—"))}</td>
+          <td>${safe(d.method || "—")}</td>
+          <td>${safe(formatDate(row.created_at))}</td>
+          <td><button class="view" data-order-id="${safe(row.id)}">View</button></td>
+        </tr>`;
+      }).join("") : `<tr><td colspan="6" class="empty">No matching orders.</td></tr>`;
+    }
+    async function loadOrders() {
+      $("listError").textContent = "";
+      $("ordersBody").innerHTML = '<tr><td colspan="6" class="empty">Loading orders…</td></tr>';
+      const pageSize = 1000;
+      let offset = 0;
+      let collected = [];
+      while (true) {
+        const { data, error } = await db.from("orders")
+          .select("id,order_reference,customer_name,whatsapp_number,order_data,created_at")
+          .order("created_at", { ascending: false })
+          .range(offset, offset + pageSize - 1);
+        if (error) {
+          $("ordersBody").innerHTML = '<tr><td colspan="6" class="empty">Could not load orders.</td></tr>';
+          $("listError").textContent = "Unable to load orders. Check that your admin account has access and the database setup is complete.";
+          console.error(error);
+          return;
+        }
+        collected = collected.concat(data || []);
+        if (!data || data.length < pageSize) break;
+        offset += pageSize;
+      }
+      allOrders = collected;
+      renderOrders();
+    }
+    function showDetails(id) {
+      const row = allOrders.find(x => x.id === id);
+      if (!row) return;
+      const d = row.order_data || {};
+      const fields = [
+        ["Customer name", row.customer_name],
+        ["WhatsApp number", row.whatsapp_number],
+        ["Order reference", row.order_reference],
+        ["Submitted", formatDate(row.created_at)],
+        ["Selected size", d.size],
+        ["Custom measurements", d.customMeasurements ? "Yes" : "No"],
+        ["Height (inches)", d.height],
+        ["Bust (inches)", d.bust],
+        ["Underbust (inches)", d.under],
+        ["Waist (inches)", d.waist],
+        ["Hips (inches)", d.hips],
+        ["Shoulder-to-shoulder (inches)", d.shoulder],
+        ["Shoulder-to-floor barefoot (inches)", d.floor],
+        ["Shoulder-to-floor in event footwear (inches)", d.heels],
+        ["Delivery preference", d.method],
+        ["Customer story / notes", d.notes]
+      ];
+      $("detailTitle").textContent = row.customer_name || "Customer order";
+      $("detailReference").textContent = row.order_reference || "";
+      $("detailGrid").innerHTML = fields.map(([label, value]) =>
+        `<div class="detail"><small>${safe(label)}</small><strong class="${label.includes("story") ? "story" : ""}">${safe(value || "—")}</strong></div>`
+      ).join("");
+      $("whatsappLink").href = `https://wa.me/${String(row.whatsapp_number || "").replace(/\D/g,"")}`;
+      $("listView").classList.add("hidden");
+      $("detailView").classList.remove("hidden");
+    }
+    function csvCell(value) {
+      const s = String(value ?? "");
+      return `"${s.replace(/"/g, '""')}"`;
+    }
+    function downloadCSV() {
+      const headers = [
+        "Order Reference","Submitted At","Customer Name","Country Code","Phone Number","WhatsApp Number",
+        "Selected Size","Custom Measurements","Height (inches)","Bust (inches)","Underbust (inches)",
+        "Waist (inches)","Hips (inches)","Shoulder-to-shoulder (inches)",
+        "Shoulder-to-floor barefoot (inches)","Shoulder-to-floor in event footwear (inches)",
+        "Delivery Preference","Customer Story / Notes"
+      ];
+      const rows = allOrders.map(row => {
+        const d = row.order_data || {};
+        return [
+          row.order_reference,row.created_at,d.name,d.cc,d.phone,row.whatsapp_number,d.size,
+          d.customMeasurements ? "Yes" : "No",d.height,d.bust,d.under,d.waist,d.hips,d.shoulder,
+          d.floor,d.heels,d.method,d.notes
+        ];
+      });
+      const csv = "\uFEFF" + [headers, ...rows].map(row => row.map(csvCell).join(",")).join("\r\n");
+      const blob = new Blob([csv], {type:"text/csv;charset=utf-8;"});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "lilavie-muse-orders.csv";
+      document.body.appendChild(a); a.click(); a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    $("loginForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      $("loginError").textContent = "";
+      if (!db) { $("loginError").textContent = "Add your Supabase project URL and anon key to this file first."; return; }
+      $("loginButton").disabled = true;
+      $("loginButton").textContent = "Signing in…";
+      const { error } = await db.auth.signInWithPassword({
+        email: $("email").value.trim(), password: $("password").value
+      });
+      $("loginButton").disabled = false;
+      $("loginButton").textContent = "Sign in";
+      if (error) { $("loginError").textContent = "Sign-in failed. Check your email and password."; return; }
+      showApp(); await loadOrders();
+    });
+    $("logoutButton").addEventListener("click", async () => { await db.auth.signOut(); showLogin(); });
+    $("search").addEventListener("input", renderOrders);
+    $("csvButton").addEventListener("click", downloadCSV);
+    $("ordersBody").addEventListener("click", e => {
+      const button = e.target.closest("[data-order-id]");
+      if (button) showDetails(button.dataset.orderId);
+    });
+    $("backButton").addEventListener("click", () => {
+      $("detailView").classList.add("hidden"); $("listView").classList.remove("hidden");
+    });
+
+    (async function init() {
+      if (!configured) { showLogin(); $("loginError").textContent = "Admin setup is not complete yet."; return; }
+      const { data: { session } } = await db.auth.getSession();
+      if (session) { showApp(); await loadOrders(); } else showLogin();
+    })();
+  </script>
+</body>
+</html>
